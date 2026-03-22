@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World’s Most Beautiful Girl – Pooja</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #fdf6f8;
+  --card: #ffffff;
+  --accent: #ead4dc;
+  --text: #2f2f2f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Libre Baskerville', serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+
+/* CAROUSEL */
+.carousel {
+  position: relative;
+  width: 95%;
+  max-width: 520px;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+}
+
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transform: translateX(-100%);
+}
+
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ead4dc, #f7eff3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9a7f8b;
+  font-size: 14px;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* Navigation buttons */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.85);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 22px;
+  color: #555;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.nav.prev {
+  left: 12px;
+}
+
+.nav.next {
+  right: 12px;
+}
+
+.nav:hover {
+  background: white;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .carousel {
+    height: 300px;
+  }
+}
+
+
+@keyframes slide {
+  0%, 30% { transform: translateX(0); }
+  35%, 65% { transform: translateX(-100%); }
+  70%, 100% { transform: translateX(-200%); }
+}
+
+/* CONTENT */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 80px 20px;
+}
+
+.section {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 100px;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section.reverse {
+  flex-direction: row-reverse;
+}
+
+.text {
+  flex: 1.2;
+}
+
+.text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.text p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+  color: #3f3f3f;
+}
+
+.image-box {
+  flex: 0.9;
+  height: 260px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ead4dc, #f7eff3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9a7f8b;
+  font-size: 13px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.image-box.portrait {
+  flex: 0.75;
+  height: auto;
+  max-width: 280px;        /* controls portrait width */
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.12);
+}
+
+.image-box.portrait img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+}
+
+.image-box {
+  transition-delay: 0.1s;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .section,
+  .section.reverse {
+    flex-direction: column;
+  }
+
+  .image-box {
+    width: 100%;
+    height: 220px;
+  }
+
+  .image-box.portrait {
+    max-width: 100%;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+  font-size: 14px;
+}
+
+.ending {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--bg);
+}
+
+.ending-lines {
+  max-width: 700px;
+  padding: 20px;
+}
+
+.line {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.temp {
+  position: relative;
+}
+
+.final-lines {
+  margin-top: 60px;
+}
+
+.final-lines p {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;                 /* hidden initially */
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.scroll-indicator svg {
+  animation: pulseDown 1.8s infinite;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.scroll-indicator.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+.scroll-indicator.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+
+.scroll-buffer {
+  height: 60vh;          /* 👈 controls required scroll */
+}
+
+
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65); /* 👈 darker */
+  backdrop-filter: blur(10px);     /* 👈 stronger blur */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 9999;
+}
+
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 92%;
+  max-width: 640px;        /* 👈 bigger */
+  min-height: 80vh;        /* 👈 fills most of screen */
+  padding: 40px 36px;
+
+  border-radius: 24px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  transform: scale(0.96);
+  transition: transform 0.4s ease;
+}
+
+
+.modal-overlay.active .modal-box {
+  transform: scale(1);
+}
+
+.modal-box h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+.modal-box p {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.modal-box ul {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.modal-action {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #ead4dc;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 26px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #888;
+}
+
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const arrow = document.getElementById('scrollIndicator');
+  const ending = document.getElementById('ending');
+
+  let arrowTimeout;
+
+  // Click behavior (unchanged)
+  arrow.addEventListener('click', () => {
+    ending.scrollIntoView({ behavior: 'smooth' });
+    arrow.classList.remove('visible');
+  });
+
+  // Observer to control arrow visibility
+  const arrowObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          // Show arrow after a delay
+          arrowTimeout = setTimeout(() => {
+            arrow.classList.add('visible');
+          }, 900); // 👈 DELAY HERE
+        } else {
+          clearTimeout(arrowTimeout);
+          arrow.classList.remove('visible');
+        }
+      });
+    },
+    {
+      threshold: 0.3
+    }
+  );
+
+  arrowObserver.observe(ending);
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const endingSection = document.getElementById('ending');
+  const tempLines = endingSection.querySelectorAll('.line.temp');
+  const finalLines = endingSection.querySelectorAll('.final-lines p');
+
+  let hasPlayed = false;
+
+  function playEnding() {
+    setTimeout(() => {
+      if (hasPlayed) return;
+    hasPlayed = true;
+
+    let delay = 0;
+
+    tempLines.forEach((line, i) => {
+      let appearDelay = delay;
+      let visibleDuration = 2000;
+
+      // Custom timing for 3rd line
+      if (i === 2) {
+        appearDelay += 2000;
+        visibleDuration += 2000;
+      }
+
+      setTimeout(() => {
+        line.classList.add('fade-in');
+      }, appearDelay);
+
+      setTimeout(() => {
+        line.classList.add('fade-out');
+      }, appearDelay + visibleDuration);
+
+      delay = appearDelay + visibleDuration + (i === 2 ? 1200 : 400);
+    });
+
+    finalLines.forEach((line, i) => {
+      setTimeout(() => {
+        line.classList.add('fade-in');
+      }, delay + i * 5000); // 👈 adjust timing here
+    });
+    }, 2000)
+  }
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          playEnding();
+          observer.disconnect(); // play only once
+        }
+      });
+    },
+    {
+      threshold: 0.4
+    }
+  );
+
+  observer.observe(endingSection);
+});
+
+</script>
+
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>World’s Most Beautiful Girl aka Pooja</h1>
+
+  <div class="carousel">
+  <div class="carousel-track">
+    <div class="slide"><img src="https://iili.io/2BX4jn4.jpg" alt=""></div>
+
+    <div class="slide"><img src="https://iili.io/2BXELmu.jpg" alt=""></div>
+    <div class="slide"><img src="https://iili.io/feW7y2n.md.jpg" alt=""></div>
+    <div class="slide"><img src="https://iili.io/2BX4jn4.jpg" alt=""></div>
+
+    <div class="slide"><img src="https://iili.io/2BXELmu.jpg" alt=""></div>
+  </div>
+
+  <button class="nav prev">&#10094;</button>
+  <button class="nav next">&#10095;</button>
+</div>
+
+</section>
+
+<div class="container">
+
+  <div class="section">
+    <div class="text">
+      <p>Beauty has been debated for centuries. Painters tried to capture it on canvas, poets tried to trap it in verses, and philosophers tried to define it with words. Yet, true beauty has always escaped definitions. Real beauty is felt more than it is seen. And for me, the world’s most beautiful girl is Pooja.</p>
+      <p>This is not a title given lightly. It isn’t based on trends, opinions, or comparisons. It comes from something quieter, deeper, and far more lasting.</p>
+    </div>
+    <div class="image-box portrait"><img src="https://iili.io/2BXELmu.jpg" alt=""></div>
+  </div>
+
+  <div class="section reverse">
+    <div class="text">
+      <h2>Beauty Beyond Appearances</h2>
+      <p>At first glance, Pooja’s beauty is gentle, not loud. It doesn’t demand attention—it earns it. There’s a softness in her presence, the kind that makes a room feel calmer without anyone quite knowing why. Her smile doesn’t try to impress; it comforts. Her expressions feel honest, never rehearsed.</p>
+      <p>There’s warmth in her eyes and sincerity in the way she carries herself. It’s the kind of beauty that doesn’t need perfect lighting or the right angle—it exists naturally.</p>
+    </div>
+    <div class="image-box portrait"><img src="https://iili.io/2CvGLEG.png" alt=""></div>
+  </div>
+
+  <div class="section">
+    <div class="text">
+      <h2>The Kind of Smile That Stays With You</h2>
+      <p>Some smiles are forgotten the moment they disappear. Pooja’s isn’t one of them.</p>
+      <p>Her smile has a rare quality—it feels real. It doesn’t just lift her face; it changes the mood around her. It’s the kind of smile that can make an ordinary moment feel important, and a difficult day feel lighter. You don’t just see it—you feel it.</p>
+      <p>What makes it even more special is that it isn’t always on display. When she smiles, it means something. And that sincerity makes it unforgettable.</p>
+    </div>
+    <div class="image-box portrait"><img src="https://iili.io/2CksnkB.jpg" alt=""></div>
+  </div>
+
+  <div class="section reverse">
+    <div class="text">
+      <h2>Beauty in Simplicity</h2>
+      <p>There’s an effortless grace in the way Pooja exists. She doesn’t rely on excess—no unnecessary drama, no need to prove anything. Her beauty lies in simplicity: the way she listens, the way she reacts, the way she remains herself even when the world expects something else.</p>
+      <p>In a time where loudness is mistaken for confidence, her calm feels powerful. In a world obsessed with perfection, her authenticity feels refreshing. She doesn’t try to fit into definitions of beauty—she quietly redefines them.</p>
+    </div>
+    <div class="image-box portrait"><img src="https://iili.io/2CvfKGf.png" alt=""></div>
+  </div>
+
+  <div class="section">
+    <div class="text">
+      <h2>A Heart That Makes Her Unmatched</h2>
+      <p>Physical beauty may catch the eye, but it’s the heart that makes someone truly beautiful—and this is where Pooja becomes incomparable.</p>
+      <p>There’s kindness in the way she treats people, even when no one is watching. There’s empathy in how she understands emotions without needing long explanations. She feels deeply, yet handles emotions with maturity and grace.</p>
+      <p>Her beauty grows stronger in moments of honesty, in small acts of care, and in the way she values people for who they are. That kind of beauty doesn’t age. It doesn’t fade. It only deepens with time.</p>
+    </div>
+    <div class="image-box portrait"><img src="https://iili.io/2BXN3sn.png" alt=""></div>
+  </div>
+
+  <div class="section reverse">
+    <div class="text">
+      <h2>The Beauty of Presence</h2>
+      <p>Some people are memorable because of what they say. Others because of how they make you feel. Pooja belongs to the second kind.</p>
+      <p>Her presence has a quiet impact. Conversations feel more meaningful. Silences feel comfortable, not awkward. There’s a sense of ease in knowing her—a feeling that you don’t need to pretend or impress. You can just be.</p>
+      <p>That is a rare kind of beauty. One that makes people feel seen, heard, and understood.</p>
+    </div>
+  <div class="image-box portrait"><img src="https://iili.io/2BX4jn4.jpg" alt=""></div>
+  </div>
+
+  <div class="section">
+    <div class="text">
+      <h2>Why She Is the World’s Most Beautiful Girl</h2>
+      <p>Calling someone the world’s most beautiful girl isn’t about placing them above others. It’s about recognizing a beauty that feels personal, genuine, and irreplaceable.</p>
+      <p>Pooja is the world’s most beautiful girl not because she looks a certain way, but because:</p>
+      <p>• Her smile feels like honesty.<br>• Her simplicity feels powerful.<br>• Her heart feels safe.<br>• Her presence feels like peace.</p>
+      <p>In a world full of temporary beauty, she represents something lasting.</p>
+      <p>And maybe that’s what true beauty really is—not something that turns heads for a moment, but something that stays with you long after.</p>
+    </div>
+    <div class="image-box portrait"><img src="https://iili.io/2CkbGQS.png" alt=""></div>
+  </div>
+
+  <div class="section reverse">
+    <div class="text">
+      <h2>What Pooja Means to Me</h2>
+      <p>Some people enter your life and change nothing. Others enter quietly—and change everything. Pooja belongs to the second kind.</p>
+      <p>She isn’t just someone I admire from a distance; she is someone who holds a space in my life that no one else can replace. What she means to me goes far beyond words like beautiful, special, or important. Those words feel too small.</p>
+      <p>Pooja has a natural place in my life. Nothing about it feels forced or intentional—it’s just how things are. She shows up quietly, in thoughts that come and go, without needing a reason or a moment attached to it.</p>
+      <p>She’s someone I’m glad exists in my world, in a way that feels steady and genuine. And sometimes, that’s more than enough.</p>
+      <p>That is why, to me, she will always be more than a name, more than a thought, more than a feeling.</p>
+      <p><strong>She is Flawless Fabulous Fantastic Pooja.</strong></p>
+        
+      <div class="scroll-indicator" id="scrollIndicator">
+  <svg
+    width="50"
+    height="50"
+    viewBox="0 0 64 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle
+      cx="32"
+      cy="32"
+      r="30"
+      stroke="#c9aeb9"
+      stroke-width="2"
+    />
+    <path
+      d="M32 20 V40 M32 40 L24 32 M32 40 L40 32"
+      stroke="#b49aa6"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</div>
+</div>
+</div>
+
+
+
+<div class="scroll-buffer"></div>
+
+  <section class="ending" id="ending">
+  <div class="ending-lines">
+    <p class="line temp">Aur ab ek aakhri baar</p>
+    <p class="line temp">Arz Kiya Hai...</p>
+    <p class="line temp">Irshad toh bolo 🙎‍♂️</p>
+
+    <div class="final-lines">
+      <p>Duniya bhar ka nazara in aankho ke aage magar inhe kuch nahi dikhta tumhare aage,</p>
+      <p>Laakho hai chahte laakho khwab hai sab feeke hai tumhare aage,</p>
+      <p>Waqt ka ata pata nahi ab mujhko, ek zamana tha tumhare piche ek zamana hai tumhare aage,</p>
+      <p>Aur kya hi maange maangne wala uss khuda se,</p>
+      <p>Heere moti mahal aur ye Jahan sab fizool hai tumhare aage...</p>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const arrow = document.getElementById('scrollIndicator');
+  const ending = document.getElementById('ending');
+  const lastSection = document.querySelector('.section:last-of-type');
+
+  let lastScrollY = window.scrollY;
+  let showTimeout = null;
+  let lastSectionSeen = false;
+
+  // Detect when last section is on screen
+  const lastSectionObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          lastSectionSeen = true;
+        }
+      });
+    },
+    {
+      threshold: 0.3
+    }
+  );
+
+  lastSectionObserver.observe(lastSection);
+
+  // Click behavior
+  arrow.addEventListener('click', () => {
+    ending.scrollIntoView({ behavior: 'smooth' });
+    arrow.classList.remove('visible');
+  });
+
+  // Scroll logic
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    const scrollingDown = currentScrollY > lastScrollY;
+    lastScrollY = currentScrollY;
+
+    // If last section not seen yet → do nothing
+    if (!lastSectionSeen) return;
+
+    // Scrolling up → hide arrow
+    if (!scrollingDown) {
+      clearTimeout(showTimeout);
+      arrow.classList.remove('visible');
+      return;
+    }
+
+    // Ending near or visible → hide arrow
+    if (ending.getBoundingClientRect().top <= window.innerHeight * 1.1) {
+      clearTimeout(showTimeout);
+      arrow.classList.remove('visible');
+      return;
+    }
+
+    // Start delayed appearance
+    clearTimeout(showTimeout);
+    showTimeout = setTimeout(() => {
+      arrow.classList.add('visible');
+    }, 900); // ⏱ adjust delay here
+
+  }, { passive: true });
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const sections = document.querySelectorAll('.section');
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.intersectionRatio > 0.3) {
+          entry.target.classList.add('visible');
+        } else if (entry.intersectionRatio < 0.1) {
+          entry.target.classList.remove('visible');
+        }
+      });
+    },
+    {
+      threshold: [0, 0.1, 0.3],
+      rootMargin: '0px 0px -15% 0px'
+    }
+  );
+
+  sections.forEach(section => observer.observe(section));
+});
+</script>
+
+<script>
+(() => {
+  const track = document.querySelector('.carousel-track');
+  const slides = Array.from(track.children);
+  const prevBtn = document.querySelector('.nav.prev');
+  const nextBtn = document.querySelector('.nav.next');
+
+  let index = 1;                 // start on first real image
+  let isTransitioning = false;
+
+  function updateCarousel(animate = true) {
+    track.style.transition = animate ? 'transform 0.6s ease' : 'none';
+    track.style.transform = `translateX(-${index * 100}%)`;
+  }
+
+  // Initial position
+  updateCarousel(false);
+
+  nextBtn.addEventListener('click', () => {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    index++;
+    updateCarousel();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    index--;
+    updateCarousel();
+  });
+
+  track.addEventListener('transitionend', () => {
+    isTransitioning = false;
+
+    // If at cloned last slide → jump to real first
+    if (index === slides.length - 1) {
+      index = 1;
+      updateCarousel(false);
+    }
+
+    // If at cloned first slide → jump to real last
+    if (index === 0) {
+      index = slides.length - 2;
+      updateCarousel(false);
+    }
+  });
+})();
+</script>
+
+<!-- Instructions Modal -->
+<div class="modal-overlay" id="instructionModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal">&times;</button>
+
+    <h2>Some Important Instructions</h2>
+
+    <ul>
+      <li>Kindly read one section at a time.</li>
+      <li>Do not scroll too much for better reading experience</li>
+      <li>And most importantly -- Don't forget to enjoy!!!</li>
+    </ul>
+
+    <button class="modal-action" id="modalOk">I Understand</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const modal = document.getElementById('instructionModal');
+  const closeBtn = document.getElementById('closeModal');
+  const okBtn = document.getElementById('modalOk');
+
+  // OPEN MODAL (example: on page load)
+modal.classList.add('active');
+
+
+  function closeModal() {
+    modal.classList.remove('active');
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  okBtn.addEventListener('click', closeModal);
+
+  // Close on background click
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
+  });
+})();
+</script>
+
+
+
+</body>
+</html>
